@@ -9,7 +9,7 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard' },
   { href: '/restaurants', label: 'Restaurants' },
   { href: '/orders', label: 'Orders' }
-];
+] as const;
 
 export default function NavBar() {
   const [role, setRole] = useState<string | null>(null);
