@@ -1,0 +1,124 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type UserType {
+  id: String!
+  email: String!
+  role: Role!
+  country: Country!
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  MEMBER
+}
+
+enum Country {
+  INDIA
+  AMERICA
+}
+
+type AuthPayload {
+  accessToken: String!
+  user: UserType!
+}
+
+type MenuItemType {
+  id: String!
+  name: String!
+  price: Float!
+}
+
+type RestaurantType {
+  id: String!
+  name: String!
+  country: Country!
+  menuItems: [MenuItemType!]!
+}
+
+type OrderItemType {
+  id: String!
+  menuItemId: String!
+  menuItemName: String!
+  quantity: Int!
+}
+
+type OrderType {
+  id: String!
+  country: Country!
+  status: OrderStatus!
+  totalAmount: Float!
+  items: [OrderItemType!]!
+  createdAt: DateTime!
+}
+
+enum OrderStatus {
+  CREATED
+  PAID
+  CANCELLED
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type PaymentMethodType {
+  id: String!
+  userId: String!
+  type: String!
+  last4: String!
+  expiry: String!
+}
+
+type Query {
+  restaurants: [RestaurantType!]!
+  myOrders: [OrderType!]!
+  myPaymentMethods: [PaymentMethodType!]!
+}
+
+type Mutation {
+  register(input: RegisterInput!): AuthPayload!
+  login(input: LoginInput!): AuthPayload!
+  createOrder(input: CreateOrderInput!): OrderType!
+  checkoutOrder(orderId: String!): OrderType!
+  cancelOrder(orderId: String!): OrderType!
+  addPaymentMethod(input: AddPaymentMethodInput!): PaymentMethodType!
+  updatePaymentMethod(input: UpdatePaymentMethodInput!): PaymentMethodType!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  role: Role!
+  country: Country!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input CreateOrderInput {
+  items: [OrderItemInput!]!
+}
+
+input OrderItemInput {
+  menuItemId: String!
+  quantity: Int!
+}
+
+input AddPaymentMethodInput {
+  type: String!
+  cardNumber: String!
+  expiry: String!
+}
+
+input UpdatePaymentMethodInput {
+  paymentMethodId: String!
+  type: String
+  cardNumber: String
+  expiry: String
+}
